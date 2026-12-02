@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Mender — The Letter Clinic</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+  /* The stage is a fixed 1280x720 canvas of DOM; it scales to fit the window. */
+  #stage { transform-origin: center center; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+<p id="status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
+<script>
+  // Scale the fixed 1280x720 stage to the window, keeping its aspect.
+  function fitStage() {
+    const stage = document.getElementById('stage');
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
